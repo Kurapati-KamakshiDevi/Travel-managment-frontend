@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-frontend
+  labels:
+    app: tms-frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tms-frontend
+  template:
+    metadata:
+      labels:
+        app: tms-frontend
+    spec:
+      containers:
+        - name: tms-frontend
+          # Update this image to the image you pushed to your registry (example below).
+          image: kamakshidevi42/tms-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: NODE_ENV
+              value: "production"
